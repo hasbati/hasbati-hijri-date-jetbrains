@@ -1,0 +1,68 @@
+<idea-plugin>
+    <id>com.hasbati.hijri-date</id>
+    <name>Hasbati Hijri Date</name>
+    <vendor url="https://hasbati.com" email="dev@hasbati.com">Hasbati</vendor>
+
+    <description><![CDATA[
+<p>Today's Hijri (Islamic) date from the official Umm al-Qura calendar in your status bar, insertable in 6 formats, with Gregorian ⇄ Hijri conversion right in the editor.</p>
+
+<h3>Features</h3>
+<ul>
+  <li><b>Status bar date</b>: today's Hijri date, e.g. <code>28 جمادى الآخرة 1448 هـ</code>, refreshed automatically. Hover over it to see the Gregorian date and a Ramadan countdown.</li>
+  <li><b>Insert in 6 formats</b>: click the status bar date, or use <i>Edit → Hasbati Hijri Date → Insert Hijri Date…</i>, and pick a format from a live preview. Every format can also be copied.</li>
+  <li><b>Convert dates in place</b>: put the caret on a date such as <code>2026-12-08</code>, <code>08/12/2026</code> or <code>1448-06-28</code> and press <b>Alt+Enter</b>, or right-click → <i>Convert Date (Gregorian ⇄ Hijri)</i>. Works with multiple carets.</li>
+  <li>Reads Latin, Arabic-Indic (٠-٩) and Persian (۰-۹) digits.</li>
+  <li>Moon-sighting offset of ±2 days, Latin or Arabic-Indic digits, and an English or Arabic interface.</li>
+  <li>Fully offline: dates come from the Umm al-Qura tables built into Java (1300–1600 AH).</li>
+</ul>
+
+<h3>الوصف بالعربي</h3>
+<p dir="rtl">تعرض الإضافة تاريخ اليوم الهجري حسب تقويم أم القرى في شريط الحالة، وتتيح إدراجه بست صيغ، وتحويل أي تاريخ من الميلادي إلى الهجري والعكس داخل المحرر بضغطة Alt+Enter.</p>
+
+<p>More free date tools: <a href="https://hasbati.com/date-converter/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">Hijri ⇄ Gregorian date converter</a> ·
+<a href="https://hasbati.com/age-calculator/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">Age calculator</a> ·
+<a href="https://hasbati.com/difference-between-two-date/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">Difference between two dates</a></p>
+]]></description>
+
+    <change-notes><![CDATA[
+<p>First release: status bar Hijri date, insert menu with 6 formats, Gregorian ⇄ Hijri conversion with Alt+Enter or the editor menu, Ramadan countdown, and English/Arabic interface.</p>
+]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <statusBarWidgetFactory id="HasbatiHijriDate"
+                                implementation="com.hasbati.hijri.HijriStatusBarWidgetFactory"
+                                order="first"/>
+        <applicationConfigurable parentId="tools"
+                                 instance="com.hasbati.hijri.HijriSettingsConfigurable"
+                                 id="com.hasbati.hijri.settings"
+                                 displayName="Hasbati Hijri Date"/>
+        <notificationGroup id="Hasbati Hijri Date" displayType="BALLOON"/>
+        <intentionAction>
+            <className>com.hasbati.hijri.ConvertDateIntention</className>
+            <category>Hasbati Hijri Date</category>
+        </intentionAction>
+    </extensions>
+
+    <actions>
+        <group id="Hasbati.HijriDate" text="Hasbati Hijri Date" popup="true">
+            <add-to-group group-id="EditMenu" anchor="last"/>
+            <action id="Hasbati.InsertMenu" class="com.hasbati.hijri.HijriActions$InsertMenu"
+                    text="Insert Hijri Date…" description="Choose a format and insert today's Hijri date"/>
+            <action id="Hasbati.InsertToday" class="com.hasbati.hijri.HijriActions$InsertToday"
+                    text="Insert Today's Hijri Date" description="Insert today's Hijri date in the default format"/>
+            <action id="Hasbati.InsertNumeric" class="com.hasbati.hijri.HijriActions$InsertNumeric"
+                    text="Insert Today's Hijri Date (YYYY-MM-DD)" description="Insert today's Hijri date as YYYY-MM-DD"/>
+            <action id="Hasbati.CopyToday" class="com.hasbati.hijri.HijriActions$CopyToday"
+                    text="Copy Today's Hijri Date" description="Copy today's Hijri date in the default format"/>
+            <action id="Hasbati.ConvertDate" class="com.hasbati.hijri.HijriActions$ConvertDate"
+                    text="Convert Date (Gregorian ⇄ Hijri)" description="Convert the selected date or the date at the caret">
+                <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            </action>
+            <separator/>
+            <action id="Hasbati.OpenConverter" class="com.hasbati.hijri.HijriActions$OpenConverter"
+                    text="Open Hijri ⇄ Gregorian Date Converter (Hasbati.com)" description="Open the online date converter"/>
+        </group>
+    </actions>
+</idea-plugin>
