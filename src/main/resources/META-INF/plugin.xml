@@ -4,28 +4,30 @@
     <vendor url="https://hasbati.com" email="dev@hasbati.com">Hasbati</vendor>
 
     <description><![CDATA[
-<p>Today's Hijri (Islamic) date from the official Umm al-Qura calendar in your status bar, insertable in 6 formats, with Gregorian ⇄ Hijri conversion right in the editor.</p>
+<p>Work with Hijri dates without leaving your JetBrains IDE: see today's Umm al-Qura date at a glance and turn any Gregorian date into Hijri with Alt+Enter.</p>
 
-<h3>Features</h3>
+<p>Saudi government systems, Gulf payroll exports, Islamic finance schedules and Ramadan release plans all mix two calendars. This plugin keeps the Hijri side one keystroke away while you write code, SQL, configs or docs.</p>
+
+<h3>What you get</h3>
 <ul>
-  <li><b>Status bar date</b>: today's Hijri date, e.g. <code>28 جمادى الآخرة 1448 هـ</code>, refreshed automatically. Hover over it to see the Gregorian date and a Ramadan countdown.</li>
-  <li><b>Insert in 6 formats</b>: click the status bar date, or use <i>Edit → Hasbati Hijri Date → Insert Hijri Date…</i>, and pick a format from a live preview. Every format can also be copied.</li>
-  <li><b>Convert dates in place</b>: put the caret on a date such as <code>2026-12-08</code>, <code>08/12/2026</code> or <code>1448-06-28</code> and press <b>Alt+Enter</b>, or right-click → <i>Convert Date (Gregorian ⇄ Hijri)</i>. Works with multiple carets.</li>
-  <li>Reads Latin, Arabic-Indic (٠-٩) and Persian (۰-۹) digits.</li>
-  <li>Moon-sighting offset of ±2 days, Latin or Arabic-Indic digits, and an English or Arabic interface.</li>
-  <li>Fully offline: dates come from the Umm al-Qura tables built into Java (1300–1600 AH).</li>
+  <li><b>A calendar you never have to open</b>: the current Hijri date sits in the status bar. Hover over it for the matching Gregorian day and the days left until Ramadan.</li>
+  <li><b>Alt+Enter on any date</b>: place the caret on <code>2026-12-08</code>, <code>08/12/2026</code> or <code>1448-06-28</code>. The intention menu previews the converted date before anything in your file changes.</li>
+  <li><b>Batch conversion</b>: add carets to every date in a migration script or a fixture file, then run <i>Convert Date</i> once from the editor context menu.</li>
+  <li><b>Six ready-made formats</b> for comments, commit messages and test data, from <code>1448-06-28</code> to <code>الثلاثاء، 28 جمادى الآخرة 1448 هـ</code>.</li>
+  <li><b>Arabic or English interface</b>, Latin or Arabic-Indic digits, and a ±2-day offset for countries that follow local moon sighting.</li>
 </ul>
 
-<h3>الوصف بالعربي</h3>
-<p dir="rtl">تعرض الإضافة تاريخ اليوم الهجري حسب تقويم أم القرى في شريط الحالة، وتتيح إدراجه بست صيغ، وتحويل أي تاريخ من الميلادي إلى الهجري والعكس داخل المحرر بضغطة Alt+Enter.</p>
+<h3>Under the hood</h3>
+<p>No network calls and no bundled libraries. Conversions use the Umm al-Qura tables that ship with Java (<code>HijrahChronology</code>), valid for 1300–1600 AH, which is 1882–2174 CE. Arabic-Indic and Persian digits are read as input too.</p>
 
-<p>More free date tools: <a href="https://hasbati.com/date-converter/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">Hijri ⇄ Gregorian date converter</a> ·
-<a href="https://hasbati.com/age-calculator/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">Age calculator</a> ·
-<a href="https://hasbati.com/difference-between-two-date/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">Difference between two dates</a></p>
+<h3>نبذة بالعربي</h3>
+<p dir="rtl">لو بتشتغل على أنظمة فيها تواريخ هجرية، الإضافة دي بتوفّر عليك فتح أي موقع تحويل: تاريخ اليوم الهجري قدامك في شريط الحالة، وأي تاريخ في الكود تحوّله بضغطة Alt+Enter، وتشوف الناتج قبل ما يتغير الملف.</p>
+
+<p>Need a conversion outside the IDE? <a href="https://hasbati.com/hijri-gregorian-converter/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">Convert Hijri to Gregorian online</a>, <a href="https://hasbati.com/age-calculator/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">calculate an age in Hijri years</a>, or <a href="https://hasbati.com/difference-between-two-date/?utm_source=jetbrains&amp;utm_medium=plugin&amp;utm_campaign=hijri_date&amp;utm_content=description">count the days between two dates</a> on Hasbati.com.</p>
 ]]></description>
 
     <change-notes><![CDATA[
-<p>First release: status bar Hijri date, insert menu with 6 formats, Gregorian ⇄ Hijri conversion with Alt+Enter or the editor menu, Ramadan countdown, and English/Arabic interface.</p>
+<p>Initial release for JetBrains IDEs 2024.2 and later: Hijri date widget in the status bar, Alt+Enter date conversion with preview, multi-caret conversion, six insert formats, and an Arabic interface option.</p>
 ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
