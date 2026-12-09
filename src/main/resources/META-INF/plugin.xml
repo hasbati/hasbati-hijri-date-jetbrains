@@ -13,7 +13,7 @@
   <li><b>A calendar you never have to open</b>: the current Hijri date sits in the status bar. Hover over it for the matching Gregorian day and the days left until Ramadan.</li>
   <li><b>Alt+Enter on any date</b>: place the caret on <code>2026-12-08</code>, <code>08/12/2026</code> or <code>1448-06-28</code>. The intention menu previews the converted date before anything in your file changes.</li>
   <li><b>Batch conversion</b>: add carets to every date in a migration script or a fixture file, then run <i>Convert Date</i> once from the editor context menu.</li>
-  <li><b>Six ready-made formats</b> for comments, commit messages and test data, from <code>1448-06-28</code> to <code>الثلاثاء، 28 جمادى الآخرة 1448 هـ</code>.</li>
+  <li><b>Six ready-made formats</b> for comments, commit messages and test data, from <code>1448-06-28</code> to <b>الثلاثاء، 28 جمادى الآخرة 1448 هـ</b>.</li>
   <li><b>Arabic or English interface</b>, Latin or Arabic-Indic digits, and a ±2-day offset for countries that follow local moon sighting.</li>
 </ul>
 
